@@ -136,7 +136,8 @@ le trousseau.
 ## Agent GLPI (`09-agent-glpi.yml`)
 Agent d'inventaire GLPI (`glpi_agent_version`, `glpi_server`, `glpi_tag` dans `install-tools.yml`),
 installé via l'installeur Perl officiel de la release GitHub (Perl installé en APT), puis service
-`glpi-agent` activé. Repris du playbook `ansocs` (Linux uniquement, pas de version Windows).
+`glpi-agent` activé. La configuration (`00-install.cfg`) est réécrite à chaque run : un changement de
+`glpi_server` ou `glpi_tag` redémarre le service. Repris du playbook `ansocs` (Linux uniquement, pas de version Windows).
 
 ## À venir
 `argocd`, `cilium`, `dyff`, `gator`, `hauler`, `jf`, `kind`, `kubectl-argo-rollouts`,

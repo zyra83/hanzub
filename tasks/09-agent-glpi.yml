@@ -23,6 +23,23 @@
   args:
     creates: /usr/bin/glpi-agent
 
+- name: Écrire la configuration de l'agent GLPI (serveur et tag)
+  ansible.builtin.copy:
+    dest: /etc/glpi-agent/conf.d/00-install.cfg
+    content: |
+      server = {{ glpi_server }}
+      tag = {{ glpi_tag }}
+    owner: root
+    group: root
+    mode: "0644"
+  register: glpi_agent_config
+
+- name: Redémarrer l'agent GLPI après un changement de configuration
+  ansible.builtin.systemd:
+    name: glpi-agent
+    state: restarted
+  when: glpi_agent_config is changed
+
 - name: Activer et démarrer le service de l'agent GLPI
   ansible.builtin.systemd:
     name: glpi-agent

@@ -18,10 +18,15 @@ Installeur Perl officiel de la release GitHub :
 téléchargé dans `/tmp`, puis exécuté avec `--install --server=… --tag=… --type=typical --runnow --no-question`.
 Perl est installé en APT au préalable (l'installeur en dépend).
 
+## Configuration
+Après l'installation, le playbook écrit `/etc/glpi-agent/conf.d/00-install.cfg`
+(`server = {{ glpi_server }}`, `tag = {{ glpi_tag }}`) et redémarre `glpi-agent` uniquement si
+le fichier change. Changer `glpi_server` ou `glpi_tag` s'applique donc aussi aux postes déjà installés.
+
 ## Contraintes d'installation
 - Non interactif (`--no-question`), en root, sous `ansible-pull` (voir `CLAUDE.md`).
-- Idempotent : l'installeur n'est lancé que si `/usr/bin/glpi-agent` est absent ;
-  2e exécution à 0 `changed`.
+- Idempotent : l'installeur n'est lancé que si `/usr/bin/glpi-agent` est absent, le fichier de
+  configuration n'est réécrit que s'il diffère ; 2e exécution à 0 `changed`.
 - Téléchargement avec nouvelles tentatives (réseau tout juste monté au premier boot).
 - Variables dans `vars:` de `install-tools.yml`, pas en dur dans les tâches.
 - Tag `minimal` : l'agent fait partie du socle du parc.
@@ -29,6 +34,7 @@ Perl est installé en APT au préalable (l'installeur en dépend).
 ## Critères d'acceptation
 - `glpi-agent --version` répond ; `systemctl is-enabled glpi-agent` et `is-active` renvoient `enabled` / `active`.
 - Le poste apparaît dans GLPI avec le tag `parc-bip`.
+- Après changement de `glpi_server`, le fichier de configuration est mis à jour et le service redémarré.
 - 2e exécution du playbook : 0 `changed`.
 
 ## Hors périmètre
