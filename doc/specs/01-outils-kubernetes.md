@@ -32,13 +32,11 @@ pour administrer et tester Kubernetes : `kubectl`, `helm`, `k9s`, `minikube`.
 - Sur une machine non Debian ou d'architecture non supportée : le playbook s'arrête
   dans les `pre_tasks` avec un message clair.
 
-## À corriger (écarts avec le playbook actuel)
-- `minikube` utilise `force: true` : il est retéléchargé à chaque exécution, donc la 2e
-  exécution n'est pas à 0 `changed`. Cible : ne retélécharger que si la version change
-  (par exemple `dest` versionné ou vérification de `minikube version`).
-- Les variables `kubernetes_keyring` et `helm_keyring` (`.gpg`) sont inutilisées : supprimer
-  ou utiliser au lieu des chemins `.asc` en dur.
-- Dépôt Kubernetes ajouté avec `lineinfile`, Helm avec `apt_repository` : harmoniser.
+## Points corrigés
+- `minikube` : plus de `force: true` ; `checksum` sha256 officiel (`…/minikube-linux-<arch>.sha256`),
+  retéléchargé seulement si le binaire local diffère (changement de version).
+- `kubernetes_keyring` et `helm_keyring` pointent vers les `.asc` et sont utilisées par les tâches.
+- Dépôts Kubernetes et Helm tous deux ajoutés avec `apt_repository`.
 
 ## Hors périmètre
 - Création d'un cluster (`minikube start`, `kind`) et configuration de `kubeconfig`.

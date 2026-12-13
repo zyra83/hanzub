@@ -3,25 +3,24 @@
 - name: Installer la clé du dépôt Kubernetes
   ansible.builtin.get_url:
     url: "https://pkgs.k8s.io/core:/stable:/{{ kubernetes_minor_version }}/deb/Release.key"
-    dest: "/etc/apt/keyrings/kubernetes-apt-keyring.asc"
+    dest: "{{ kubernetes_keyring }}"
     mode: '0644'
 
-- name: Add Kubernetes APT repository
-  ansible.builtin.lineinfile:
-    path: /etc/apt/sources.list.d/kubernetes.list
-    line: "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.asc] https://pkgs.k8s.io/core:/stable:/{{ kubernetes_minor_version }}/deb/ /"
+- name: Ajouter le dépôt APT Kubernetes
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by={{ kubernetes_keyring }}] https://pkgs.k8s.io/core:/stable:/{{ kubernetes_minor_version }}/deb/ /"
+    filename: kubernetes
     state: present
-    create: true
 
 - name: Installer la clé du dépôt Helm
   ansible.builtin.get_url:
     url: https://packages.buildkite.com/helm-linux/helm-debian/gpgkey
-    dest: "/etc/apt/keyrings/helm.asc"
+    dest: "{{ helm_keyring }}"
     mode: '0644'
 
 - name: Ajouter le dépôt Helm
   ansible.builtin.apt_repository:
-    repo: "deb [signed-by=/etc/apt/keyrings/helm.asc] https://packages.buildkite.com/helm-linux/helm-debian/any/ any main"
+    repo: "deb [signed-by={{ helm_keyring }}] https://packages.buildkite.com/helm-linux/helm-debian/any/ any main"
     filename: helm-stable-debian
     state: present
 
@@ -46,5 +45,5 @@
   ansible.builtin.get_url:
     url: "https://storage.googleapis.com/minikube/releases/{{ minikube_version }}/minikube-linux-{{ binary_architecture }}"
     dest: /usr/local/bin/minikube
+    checksum: "sha256:https://storage.googleapis.com/minikube/releases/{{ minikube_version }}/minikube-linux-{{ binary_architecture }}.sha256"
     mode: "0755"
-    force: true

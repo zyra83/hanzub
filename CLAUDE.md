@@ -73,9 +73,9 @@ architecture) qui appelle des listes de tâches via `ansible.builtin.import_task
   ne jamais coder une version en dur dans une tâche.
 - Architecture via `binary_architecture` (amd64/arm64) pour les binaires téléchargés.
 - Binaires installés dans `/usr/local/bin` avec mode `0755`.
-- Clés APT dans `/etc/apt/keyrings/*.asc` + `signed-by=` dans la source (pas de `apt-key`, pas de dearmor).
+- Clés APT dans `/etc/apt/keyrings/*.asc` (variables `kubernetes_keyring`, `helm_keyring`) + `signed-by=` dans la source (pas de `apt-key`, pas de dearmor).
 - Le playbook doit rester idempotent : relancé deux fois, 0 `changed` la 2e fois
-  (attention à `force: true` sur minikube qui retélécharge à chaque run).
+  (pas de `force: true` sur un téléchargement : utiliser `checksum`, comme pour minikube).
 - Commentaire inline pour chaque paquet de `tasks/03-outils-quotidiens.yml`.
 - Préférer un module dédié à `command`/`shell` (`file`, `copy`, `get_url`, `unarchive`,
   `lineinfile`, `user`, `systemd`…). Si `command`/`shell` est inévitable : `creates:` ou
@@ -87,13 +87,8 @@ architecture) qui appelle des listes de tâches via `ansible.builtin.import_task
 - YAML : 2 espaces, jamais de tabulation ; entre guillemets toute valeur contenant `: `.
 
 ## Pièges connus
-- Les vars `kubernetes_keyring` et `helm_keyring` (chemins `.gpg`) sont inutilisées :
-  les tâches utilisent des chemins `.asc` en dur. Unifier plutôt que d'ajouter un 3e chemin.
-- `apt-transport-https` et `gnupg` sont installés à la fois dans `00-prerequis` et
-  `03-outils-quotidiens` (inoffensif, à dédoublonner).
 - La refactorisation en `tasks/` n'a pas pu être validée avec `--syntax-check` (ansible absent
   de la machine de rédaction) : lancer la vérification avant de pousser.
-- Le dépôt Kubernetes est ajouté avec `lineinfile` alors que Helm utilise `apt_repository`.
 - Le dépôt Helm vient de packages.buildkite.com (l'ancienne URL baltocdn ne marche plus).
 - Après ajout d'un dépôt APT, `update_cache: true` est nécessaire à l'installation suivante.
 

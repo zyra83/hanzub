@@ -12,7 +12,7 @@ Tous en paquets APT, version du dépôt Ubuntu : `nano`, `ncdu`, `htop`, `btop`,
 `virtualbox-guest-additions-iso`, `virtualbox-ext-pack`,
 `gufw`, `remmina`, `remmina-plugin-rdp`, `remmina-plugin-vnc`, `virt-viewer`, `deja-dup`,
 `vlc`, `gnome-tweaks`, `smartmontools`
-(+ `apt-transport-https` et `gnupg`, déjà dans le socle `tasks/00-prerequis.yml`).
+(`apt-transport-https` et `gnupg` ne sont que dans le socle `tasks/00-prerequis.yml`).
 
 ## Installation minimale (tag `minimal`)
 Seuls `nano`, `zsh`, `git`, `wget`, `unzip`, `tar`, `bat`, `gufw`, `deja-dup`, `gnome-tweaks`

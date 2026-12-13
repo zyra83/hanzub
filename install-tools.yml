@@ -8,8 +8,8 @@
     kubernetes_minor_version: "v1.34"
     k9s_version: "v0.50.9"
     minikube_version: "v1.37.0"
-    kubernetes_keyring: /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-    helm_keyring: /etc/apt/keyrings/helm.gpg
+    kubernetes_keyring: /etc/apt/keyrings/kubernetes-apt-keyring.asc
+    helm_keyring: /etc/apt/keyrings/helm.asc
     ohmyzsh_version: "964ddf789b022b6958b27d02d7fa54f552de21e9"
     meslolgs_fonts_version: "145eb9fbc2f42ee408dacd9b22d8e6e0e553f83d"
     glpi_agent_version: "1.21" # à vérifier sur la page des releases GitHub
@@ -73,12 +73,9 @@
 # dyff
 # gator
 # hauler
-# helm
 # jf
 # kind
-# kubectl
 # kubectl-argo-rollouts
-# minikube
 # ntfy
 # opa
 # yamlfmt
