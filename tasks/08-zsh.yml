@@ -25,7 +25,8 @@
   ansible.builtin.git:
     repo: https://github.com/romkatv/powerlevel10k.git
     dest: /etc/skel/.oh-my-zsh/custom/themes/powerlevel10k
-    version: "{{ powerlevel10k_version }}"
+    version: master # dernière version (branche master)
+    force: true # écrase les modifications locales du clone
     depth: 1
   register: zsh_p10k
   retries: 5

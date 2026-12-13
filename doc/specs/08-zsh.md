@@ -12,7 +12,7 @@ interactif. zsh devient le shell par défaut des nouveaux comptes.
 |----------------|-----------------------------|-----------------------------------------------------|
 | `zsh`          | dépôt Ubuntu (déjà en spec 03) | APT                                              |
 | Oh My Zsh      | commit `964ddf7` (`ohmyzsh_version`) | `https://github.com/ohmyzsh/ohmyzsh` (git clone) |
-| Powerlevel10k  | `v1.20.0` (`powerlevel10k_version`) | `https://github.com/romkatv/powerlevel10k` (git clone) |
+| Powerlevel10k  | dernière version (branche `master`, non épinglée, `force: true`) | `https://github.com/romkatv/powerlevel10k` (git clone) |
 | Police MesloLGS NF | commit `145eb9f` (`meslolgs_fonts_version`) | `https://github.com/romkatv/powerlevel10k-media` (4 `.ttf`) |
 
 ## Source d'installation
@@ -25,7 +25,7 @@ interactif. zsh devient le shell par défaut des nouveaux comptes.
   - `files/zsh/zshrc` → `/etc/skel/.zshrc` (`ZSH_THEME="powerlevel10k/powerlevel10k"`,
     `plugins=(git kubectl docker helm)`, chargement de `~/.p10k.zsh`) ;
   - `files/zsh/p10k.zsh` → `/etc/skel/.p10k.zsh` (style « lean » fourni par Powerlevel10k
-    `v1.20.0`, `config/p10k-lean.zsh`, pour éviter l'assistant au premier lancement ; chacun
+    `config/p10k-lean.zsh`, pour éviter l'assistant au premier lancement ; chacun
     peut le refaire avec `p10k configure`).
 - Police : installée dans `/usr/local/share/fonts/` (puis `fc-cache -f`), indispensable à
   l'affichage des icônes de Powerlevel10k dans le terminal.

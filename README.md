@@ -20,7 +20,7 @@ ansible-playbook -i localhost, -c local -K install-tools.yml
 ### Installation minimale
 Le tag `minimal` limite l'installation au socle (00), à la bureautique (02), à un sous-ensemble
 des outils du quotidien (03 : `nano`, `zsh`, `git`, `wget`, `unzip`, `tar`, `bat`, `gufw`,
-`deja-dup`, `gnome-tweaks`, `smartmontools`), aux secrets git (06), au pare-feu (07) et à zsh (08). Sont
+`deja-dup`, `gnome-tweaks`, `smartmontools`), aux secrets git (06), au pare-feu (07), à zsh (08) et à l'agent GLPI (09). Sont
 exclus : Kubernetes (01), Docker (05) et le reste de la liste 03. Les vérifications de départ
 (APT, architecture) s'exécutent toujours.
 
@@ -47,6 +47,7 @@ fichier de `tasks/` de même numéro et de même nom, ce qui permet de suivre l'
 | `06-secrets-git.md`          | `06-secrets-git.yml`         | implémentée (à tester) |
 | `07-pare-feu.md`             | `07-pare-feu.yml`            | implémentée (à tester) |
 | `08-zsh.md`                  | `08-zsh.yml`                 | implémentée (à tester) |
+| `09-agent-glpi.md`           | `09-agent-glpi.yml`          | implémentée (à tester) |
 
 Pour ajouter un outil : rédiger ou compléter la spec, puis coder la liste de tâches
 correspondante. Ne pas ajouter de tâche directement dans `install-tools.yml`.
@@ -131,6 +132,11 @@ git stocke ses identifiants dans gnome-keyring : installation de `gnome-keyring`
 (sources livrées avec git) vers `/usr/local/bin`, puis
 `git config --system credential.helper`. Nécessite une session graphique pour déverrouiller
 le trousseau.
+
+## Agent GLPI (`09-agent-glpi.yml`)
+Agent d'inventaire GLPI (`glpi_agent_version`, `glpi_server`, `glpi_tag` dans `install-tools.yml`),
+installé via l'installeur Perl officiel de la release GitHub (Perl installé en APT), puis service
+`glpi-agent` activé. Repris du playbook `ansocs` (Linux uniquement, pas de version Windows).
 
 ## À venir
 `argocd`, `cilium`, `dyff`, `gator`, `hauler`, `jf`, `kind`, `kubectl-argo-rollouts`,
