@@ -77,6 +77,14 @@ architecture) qui appelle des listes de tâches via `ansible.builtin.import_task
 - Le playbook doit rester idempotent : relancé deux fois, 0 `changed` la 2e fois
   (attention à `force: true` sur minikube qui retélécharge à chaque run).
 - Commentaire inline pour chaque paquet de `tasks/03-outils-quotidiens.yml`.
+- Préférer un module dédié à `command`/`shell` (`file`, `copy`, `get_url`, `unarchive`,
+  `lineinfile`, `user`, `systemd`…). Si `command`/`shell` est inévitable : `creates:` ou
+  `changed_when` (et `failed_when` si besoin) pour que la tâche reste idempotente.
+- Handlers : inutilisables dans une liste de tâches importée (`import_tasks`) ; utiliser
+  `register` + tâche `when: <résultat> is changed` (ex. redémarrage de Docker, de l'agent GLPI).
+- Opération risquée : `block` / `rescue` / `always` (nettoyage dans `always`).
+- Variable facultative : `{{ ma_var | default('valeur') }}` plutôt qu'une variable non définie.
+- YAML : 2 espaces, jamais de tabulation ; entre guillemets toute valeur contenant `: `.
 
 ## Pièges connus
 - Les vars `kubernetes_keyring` et `helm_keyring` (chemins `.gpg`) sont inutilisées :
@@ -89,8 +97,28 @@ architecture) qui appelle des listes de tâches via `ansible.builtin.import_task
 - Le dépôt Helm vient de packages.buildkite.com (l'ancienne URL baltocdn ne marche plus).
 - Après ajout d'un dépôt APT, `update_cache: true` est nécessaire à l'installation suivante.
 
+## Débogage
+- Identifier la catégorie : réseau/téléchargement, module, syntaxe YAML, variable non définie.
+- Verbosité progressive : `-v` (résultats), `-vv` (paramètres), `-vvv` (détails), `-vvvv`
+  (interne) ; commencer à `-v`.
+- `ansible-doc ansible.builtin.<module>` pour vérifier les paramètres de la version installée
+  (`ansible --version` : le module `git` d'ansible-core 2.22 plante sur un clone resté en HEAD détaché, cf. Powerlevel10k).
+- Reprendre au milieu : `--start-at-task "Nom exact"`, pas à pas : `--step`, une partie :
+  `--tags` ou `--list-tasks`.
+- Variable douteuse : tâche `ansible.builtin.debug` avec `var:` (à retirer ensuite).
+- Durée des tâches : `ANSIBLE_CALLBACKS_ENABLED=ansible.posix.profile_tasks` (sans fichier de config).
+
 ## Workflow
-- Tester avec `--check` puis en réel sur une VM/conteneur Ubuntu avant de commiter.
+- Ajouter les tâches une par une et vérifier après chacune (incrémental) plutôt que d'écrire
+  toute une liste d'un coup.
+- Cycle de validation à chaque modification : `--syntax-check`, puis `--check --diff`, puis
+  exécution réelle, puis 2e exécution (0 `changed`) sur une VM/conteneur Ubuntu avant de commiter.
 - Commits courts en français ou anglais, dans le style de l'historique.
 - Mettre à jour le README (section « Organisation » et « Ce qui est installé ») quand une spec
   est implémentée ou un outil ajouté.
+
+## Skills Ansible
+Les skills de `.claude/skills/` (`ansible-playbook`, `ansible-debug`, `ansible-convert`,
+`ansible-interactive`) sont des conseils génériques : en cas de divergence, ce fichier prime
+(orchestrateur unique + `tasks/`, `ansible-pull`, pas d'`ansible.cfg`). Leurs conseils sur
+`become` ne sont pas repris.
